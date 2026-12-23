@@ -205,7 +205,7 @@ export default async function ServiceRoutePage({
                     route.image.alt ||
                     `${route.origin} ${route.destination} ${route.serviceName} 안내`
                   }
-                  className="aspect-[4/3] w-full rounded-2xl bg-white object-cover shadow-sm"
+                  className="aspect-[16/9] w-full rounded-2xl bg-white object-cover shadow-sm"
                 />
                 {route.image.caption ? (
                   <figcaption className="mt-3 text-center text-sm leading-6 text-[#667085]">

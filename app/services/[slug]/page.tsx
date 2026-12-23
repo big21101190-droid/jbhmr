@@ -118,7 +118,7 @@ export default async function ServicePage({
           <img
             src={service.image}
             alt={service.imageAlt}
-            className="aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_24px_50px_rgba(16,36,62,.14)]"
+            className="aspect-[16/9] w-full rounded-[28px] object-cover shadow-[0_24px_50px_rgba(16,36,62,.14)]"
           />
           <div>
             <p className="text-xs font-black tracking-[.16em] text-[#1b4dff]">

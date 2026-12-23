@@ -151,7 +151,7 @@ export async function LandingView({
             <img
               src={landing.heroImage}
               alt={landing.heroImageAlt || `${landing.title} 안내`}
-              className="aspect-[4/3] w-full rounded-[28px] object-cover shadow-2xl"
+              className="aspect-[16/9] w-full rounded-[28px] object-cover shadow-2xl"
             />
             {landing.heroImageCaption ? (
               <figcaption className="mt-3 text-center text-sm leading-6 text-white/65">
