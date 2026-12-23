@@ -348,7 +348,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1240px] gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
           <div className="relative overflow-hidden rounded-[28px]">
             <img
-              src="/service-jeju.png"
+              src="/service-jeju.jpg"
               alt="제주 항공 및 선박 배송"
               className="aspect-[4/3] w-full object-cover"
             />
@@ -415,7 +415,7 @@ export default function Home() {
             </a>
           </div>
           <img
-            src="/service-golf.png"
+            src="/service-golf.jpg"
             alt="골프백과 캐리어 배송 서비스"
             className="w-full rounded-[28px] shadow-[0_24px_50px_rgba(21,62,44,.16)]"
           />

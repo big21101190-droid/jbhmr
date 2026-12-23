@@ -348,7 +348,7 @@ const emptyService: ServiceDraft = {
   shortDescription: '',
   description: '',
   keywords: [],
-  image: '/service-freight.png',
+  image: '/service-freight.jpg',
   active: true,
   sortOrder: 1000,
   archived: false,

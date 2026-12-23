@@ -237,7 +237,7 @@ function normalizeService(raw: Partial<Service>, previous?: Service): Service {
     description,
     keywords: keywords.length ? keywords : [name],
     image:
-      cleanText(raw.image ?? previous?.image, 500) || '/service-freight.png',
+      cleanText(raw.image ?? previous?.image, 500) || '/service-freight.jpg',
     imageAlt:
       cleanText(raw.imageAlt ?? previous?.imageAlt, 200) ||
       `${name} 안내 이미지`,

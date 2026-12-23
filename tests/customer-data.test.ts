@@ -139,7 +139,7 @@ describe('customer-provided operating data', () => {
     );
   });
 
-  it('keeps Daegu landing images free of the embedded nationwide number', () => {
+  it('gives each Daegu district its own real photo instead of the old shared icon', () => {
     const daeguLandings = landings.filter((landing) =>
       landing.regionId.startsWith('daegu-'),
     );
@@ -147,10 +147,14 @@ describe('customer-provided operating data', () => {
     expect(
       daeguLandings.every(
         (landing) =>
-          landing.heroImage === '/service-local-daegu.svg' &&
-          landing.ogImage === '/service-local-daegu.svg',
+          landing.heroImage === `/delivery/${landing.regionId}.jpg` &&
+          landing.ogImage === `/delivery/${landing.regionId}.jpg`,
       ),
     ).toBe(true);
+    // 10 districts × 3 services should collapse to exactly 10 distinct photos.
+    expect(new Set(daeguLandings.map((landing) => landing.heroImage)).size).toBe(
+      10,
+    );
   });
 
   it('validates the complete customer image inventory and safe service mapping', () => {
@@ -170,16 +174,21 @@ describe('customer-provided operating data', () => {
       operatingHoursConflicts: 19,
       priceConflicts: 2,
     });
-    expect(getService('express-bus')?.image).toBe('/service-bus.png');
+    expect(getService('express-bus')?.image).toBe('/service-bus.jpg');
     expect(getService('express-bus')?.routeIntents).toHaveLength(13);
+    expect(
+      getService('express-bus')?.routeIntents?.every((intent) =>
+        intent.image?.url.startsWith('/routes/bus-seoul-'),
+      ),
+    ).toBe(true);
     expect(getService('ktx')?.image).toBe('/service-ktx.jpg');
-    expect(getService('jeju-air')?.image).toBe('/service-jeju.png');
-    expect(getService('jeju-sea')?.image).toBe('/service-jeju-sea.svg');
-    expect(getService('quick-motorcycle')?.image).toBe('/service-quick.svg');
-    expect(getService('damas')?.image).toBe('/service-damas.svg');
-    expect(getService('one-ton')?.image).toBe('/service-freight.png');
-    expect(getService('golf-bag')?.image).toBe('/service-golf.png');
-    expect(getService('suitcase')?.image).toBe('/service-suitcase.svg');
+    expect(getService('jeju-air')?.image).toBe('/service-jeju.jpg');
+    expect(getService('jeju-sea')?.image).toBe('/service-jeju-sea.jpg');
+    expect(getService('quick-motorcycle')?.image).toBe('/service-quick.jpg');
+    expect(getService('damas')?.image).toBe('/service-damas.jpg');
+    expect(getService('one-ton')?.image).toBe('/service-freight.jpg');
+    expect(getService('golf-bag')?.image).toBe('/service-golf.jpg');
+    expect(getService('suitcase')?.image).toBe('/service-suitcase.jpg');
     expect(
       imageManifest.images.find((image) =>
         image.filename.includes('배송요금표'),
