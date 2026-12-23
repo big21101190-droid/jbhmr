@@ -79,6 +79,11 @@ describe('existing search page discovery', () => {
       ...base,
       id: `test-${i}`,
       slug: `test-${i}`,
+      // Not a Daegu region: ServiceAreaGuides hides Daegu landings (they're
+      // the only region with real content today, which would otherwise make
+      // every service page read as "Daegu only" regardless of this test's
+      // underlying region).
+      regionId: 'seoul-gangnam',
       status: 'PUBLISHED' as const,
       indexPolicy: 'INDEX' as const,
     }));

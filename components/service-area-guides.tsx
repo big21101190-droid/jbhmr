@@ -1,6 +1,15 @@
 import type { Landing } from '@/lib/domain';
 import { serviceLandings } from '@/lib/search-discovery';
 
+// This section cross-links a service page to its local /delivery detail
+// pages. Right now every published landing page happens to be in Daegu, so
+// showing them here — on a page that also serves Seoul/Gyeonggi/Incheon
+// visitors — reads as "this service only covers Daegu". Hide Daegu entries
+// until other regions (Seoul first) get their own detail pages too.
+function excludeDaegu(landings: Landing[]) {
+  return landings.filter((landing) => !landing.regionId.startsWith('daegu'));
+}
+
 export function ServiceAreaGuides({
   serviceId,
   serviceName,
@@ -10,7 +19,7 @@ export function ServiceAreaGuides({
   serviceName: string;
   landings: Landing[];
 }) {
-  const guides = serviceLandings(serviceId, landings);
+  const guides = excludeDaegu(serviceLandings(serviceId, landings));
   if (!guides.length) return null;
   return (
     <section className="bg-white px-5 py-14 sm:py-20">
