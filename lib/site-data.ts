@@ -163,7 +163,7 @@ export const serviceCards = [
     description:
       '서류 한 장부터 다마스, 1톤 화물까지 물품 크기와 이동 거리에 맞춰 안내합니다.',
     tags: ['오토바이', '다마스', '1톤 용달'],
-    image: '/service-freight.png',
+    image: '/service-freight.jpg',
     href: '/services/quick-motorcycle',
   },
   {
@@ -181,7 +181,7 @@ export const serviceCards = [
     description:
       '제주와 서귀포 방향 화물을 일정과 품목에 따라 항공 또는 선박으로 연결합니다.',
     tags: ['제주 항공화물', '선박 화물', '탁송 연계'],
-    image: '/service-jeju.png',
+    image: '/service-jeju.jpg',
     href: '/services/jeju-air',
   },
   {
@@ -190,7 +190,7 @@ export const serviceCards = [
     description:
       '골프장과 숙소, 공항 일정에 맞춰 무거운 골프백과 여행 캐리어를 배송합니다.',
     tags: ['골프백', '캐디백', '캐리어'],
-    image: '/service-golf.png',
+    image: '/service-golf.jpg',
     href: '/services/golf-bag',
   },
 ];

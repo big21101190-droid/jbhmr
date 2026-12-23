@@ -6,6 +6,21 @@ import type { LandingInput, Region, Service } from '@/lib/domain';
 import { withObjectParticle } from '@/lib/korean-particles';
 import { getAutomaticLandingSlug } from '@/lib/landing-url';
 
+// The 10 Daegu districts/counties that now have their own real photo at
+// public/delivery/<regionId>.jpg, used in place of the old shared generic icon.
+const DAEGU_DELIVERY_PHOTO_REGION_IDS = new Set([
+  'daegu-jung',
+  'daegu-dong',
+  'daegu-seo',
+  'daegu-nam',
+  'daegu-buk',
+  'daegu-suseong',
+  'daegu-dalseo',
+  'daegu-dalseong',
+  'daegu-dasa',
+  'daegu-seongseo',
+]);
+
 export function createLandingDefaults(
   regionId: string,
   serviceId: string,
@@ -48,10 +63,9 @@ export function createLandingDefaultsFor(
   const processSummary = service.process
     .map((step, index) => `${index + 1}. ${step.title} — ${step.body}`)
     .join(' ');
-  const heroImage =
-    region.usesDaeguPhone && service.group === 'LOCAL'
-      ? '/service-local-daegu.svg'
-      : service.image;
+  const heroImage = DAEGU_DELIVERY_PHOTO_REGION_IDS.has(region.id)
+    ? `/delivery/${region.id}.jpg`
+    : service.image;
   const customerAliases = customerKeywordIntents
     .filter(
       (intent) =>
