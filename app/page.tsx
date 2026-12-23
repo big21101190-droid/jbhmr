@@ -199,7 +199,7 @@ export default function Home() {
                 <img
                   src={service.image}
                   alt={service.title}
-                  className="aspect-[4/3] h-full w-full object-cover"
+                  className="aspect-[16/9] w-full object-cover"
                 />
                 <div className="flex flex-col p-6 sm:p-7">
                   <div className="flex items-center justify-between">
@@ -337,7 +337,7 @@ export default function Home() {
               <img
                 src="/service-ktx.jpg"
                 alt="KTX 도시 간 화물 연계"
-                className="h-full min-h-[260px] w-full object-cover"
+                className="aspect-[16/9] w-full self-center object-cover"
               />
             </div>
           </div>
@@ -350,7 +350,7 @@ export default function Home() {
             <img
               src="/service-jeju.jpg"
               alt="제주 항공 및 선박 배송"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[16/9] w-full object-cover"
             />
             <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-white/92 p-5 shadow-xl backdrop-blur">
               <p className="text-xs font-black text-[#1b4dff]">
