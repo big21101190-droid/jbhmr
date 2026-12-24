@@ -324,7 +324,7 @@ export default function Home() {
                 <TrainFront size={31} />
                 <h3 className="mt-7 text-2xl font-black">KTX택배</h3>
                 <p className="mt-3 text-sm leading-6 text-white/70">
-                  KTX 특송 영업소와 퀵서비스를 연계해 역 앞뒤 구간까지
+                  KTX택배 접수처와 퀵서비스를 연계해 역 앞뒤 구간까지
                   상담합니다.
                 </p>
                 <a

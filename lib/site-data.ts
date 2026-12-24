@@ -171,7 +171,7 @@ export const serviceCards = [
     title: '고속버스 · KTX택배',
     description:
       '서울–부산, 서울–대구 등 주요 도시 노선을 활용한 당일 연계 배송을 상담합니다.',
-    tags: ['고속버스택배', 'KTX특송', '터미널 연계'],
+    tags: ['고속버스택배', 'KTX택배', '터미널 연계'],
     image: '/service-ktx.jpg',
     href: '/services/express-bus',
   },

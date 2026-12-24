@@ -131,7 +131,7 @@ export const services: Service[] = [
     vehicles: [
       {
         name: '다마스',
-        payload: '약 350~400kg',
+        payload: '약 300~330kg',
         size: '적재함 길이 약 1.5~1.7m, 폭 약 1.1m',
         suitable: '박스 여러 개, 소형 집기, 부피 있는 소형 화물',
       },
@@ -370,9 +370,9 @@ export const services: Service[] = [
     slug: 'ktx',
     group: 'INTERCITY',
     shortDescription:
-      'KTX 특송 영업소와 출도착지 퀵을 잇는 도시 간 배송입니다.',
+      'KTX택배 접수처와 출도착지 퀵을 잇는 도시 간 배송입니다.',
     description:
-      '이용 가능한 KTX 특송 구간과 열차 시간을 확인하고 출발지 픽업부터 도착지 배송까지 함께 안내합니다.',
+      '이용 가능한 KTX택배 구간과 열차 시간을 확인하고 출발지 픽업부터 도착지 배송까지 함께 안내합니다.',
     keywords: ['KTX택배', 'KTX특송', '기차택배'],
     image: '/service-ktx.jpg',
     imageAlt: '철도역 선로에 정차한 KTX 열차',
@@ -380,9 +380,9 @@ export const services: Service[] = [
     heroTitle: '역 앞뒤 구간까지 잇는',
     heroAccent: 'KTX택배 연계',
     summary:
-      '출발지에서 픽업한 화물을 이용 가능한 KTX 특송 영업소에 접수하고, 도착역에서 인수해 최종 목적지까지 연결합니다.',
+      '출발지에서 픽업한 화물을 이용 가능한 KTX택배 접수처에 접수하고, 도착역에서 인수해 최종 목적지까지 연결합니다.',
     facts: [
-      { label: '서비스 범위', value: '동대구역 등 전국 KTX 특송 영업소 연계' },
+      { label: '서비스 범위', value: '동대구역 등 전국 KTX택배 접수처 연계' },
       { label: '운송 방식', value: '출발지 퀵 + KTX 탁송 + 도착지 퀵' },
       { label: '일정', value: '열차·영업소 운영 확인 후 당일 상담' },
       { label: '고객센터', value: '1661-0122' },
@@ -394,16 +394,16 @@ export const services: Service[] = [
       '공항 수하물',
       '병원 검체 등 사전 확인 품목',
     ],
-    transport: ['오토바이·다마스·라보', 'KTX 열차 특송', '도착역 연계 차량'],
-    areas: ['대구·동대구역 연계', '전국 KTX 특송 영업소 운영 구간'],
+    transport: ['오토바이·다마스·라보', 'KTX택배 연계', '도착역 연계 차량'],
+    areas: ['대구·동대구역 연계', '전국 KTX택배 접수처 운영 구간'],
     process: [
       {
         title: '열차·영업소 확인',
-        body: '출도착지, 품목과 희망 시간을 기준으로 이용 가능한 특송편을 확인합니다.',
+        body: '출도착지, 품목과 희망 시간을 기준으로 이용 가능한 KTX택배편을 확인합니다.',
       },
       {
         title: '출발지 픽업·역 접수',
-        body: '연계 차량이 물품을 픽업해 KTX 특송 영업소에 접수합니다.',
+        body: '연계 차량이 물품을 픽업해 KTX택배 접수처에 접수합니다.',
       },
       {
         title: '도착역 인수·최종 배송',
@@ -412,7 +412,7 @@ export const services: Service[] = [
     ],
     pricing: null,
     trustNotes: [
-      '특송 영업소 운영 여부, 열차 시간과 품목 제한에 따라 이용 가능 여부가 달라집니다.',
+      'KTX택배 접수처 운영 여부, 열차 시간과 품목 제한에 따라 이용 가능 여부가 달라집니다.',
       insuranceNote,
     ],
     routeIntents: (
@@ -427,7 +427,7 @@ export const services: Service[] = [
       source: '메뉴구성및 키워드 (1).txt 메뉴 예시',
       image: {
         url: `/routes/ktx-seoul-${slug}.jpg`,
-        alt: `서울에서 ${destination}까지 연계하는 KTX 특송 열차`,
+        alt: `서울에서 ${destination}까지 연계하는 KTX택배 열차`,
       },
     })),
     provenance: [
@@ -445,12 +445,12 @@ export const services: Service[] = [
       {
         question: '고속버스택배와 무엇이 다른가요?',
         answer:
-          '이용 노선과 접수 장소가 다릅니다. KTX 특송 영업소가 운영되는 구간인지, 희망 시간에 맞는 열차가 있는지 먼저 확인합니다.',
+          '이용 노선과 접수 장소가 다릅니다. KTX택배 접수처가 운영되는 구간인지, 희망 시간에 맞는 열차가 있는지 먼저 확인합니다.',
       },
       {
         question: '병원 검체도 가능한가요?',
         answer:
-          '문서상 취급 상담 품목에 포함되지만 포장, 온도, 관련 규정과 특송 영업소 접수 가능 여부를 반드시 사전에 확인해야 합니다.',
+          '문서상 취급 상담 품목에 포함되지만 포장, 온도, 관련 규정과 KTX택배 접수처 접수 가능 여부를 반드시 사전에 확인해야 합니다.',
       },
     ],
     active: true,
