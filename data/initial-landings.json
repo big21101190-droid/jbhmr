@@ -2879,7 +2879,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 강남구 퀵서비스 | 제이복합물류",
@@ -2888,7 +2888,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-059",
@@ -2940,7 +2940,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 강남구 다마스 배송 | 제이복합물류",
@@ -2949,7 +2949,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-060",
@@ -3062,7 +3062,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 서초구 퀵서비스 | 제이복합물류",
@@ -3071,7 +3071,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-062",
@@ -3123,7 +3123,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 서초구 다마스 배송 | 제이복합물류",
@@ -3132,7 +3132,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-063",
@@ -3245,7 +3245,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 송파구 퀵서비스 | 제이복합물류",
@@ -3254,7 +3254,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-065",
@@ -3306,7 +3306,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 송파구 다마스 배송 | 제이복합물류",
@@ -3315,7 +3315,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-066",
@@ -3428,7 +3428,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 영등포구 퀵서비스 | 제이복합물류",
@@ -3437,7 +3437,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-068",
@@ -3489,7 +3489,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 영등포구 다마스 배송 | 제이복합물류",
@@ -3498,7 +3498,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-069",
@@ -3611,7 +3611,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 마포구 퀵서비스 | 제이복합물류",
@@ -3620,7 +3620,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-071",
@@ -3672,7 +3672,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 마포구 다마스 배송 | 제이복합물류",
@@ -3681,7 +3681,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-072",
@@ -3794,7 +3794,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 종로구 퀵서비스 | 제이복합물류",
@@ -3803,7 +3803,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-074",
@@ -3855,7 +3855,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 종로구 다마스 배송 | 제이복합물류",
@@ -3864,7 +3864,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-075",
@@ -3977,7 +3977,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 용산구 퀵서비스 | 제이복합물류",
@@ -3986,7 +3986,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-077",
@@ -4038,7 +4038,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 용산구 다마스 배송 | 제이복합물류",
@@ -4047,7 +4047,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-078",
@@ -4160,7 +4160,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 성동구 퀵서비스 | 제이복합물류",
@@ -4169,7 +4169,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-080",
@@ -4221,7 +4221,7 @@
     "ctaLink": "tel:16610122",
     "relatedRegions": [],
     "relatedServices": [],
-    "status": "PUBLISHED",
+    "status": "DRAFT",
     "indexPolicy": "INDEX",
     "canonical": null,
     "ogTitle": "서울 성동구 다마스 배송 | 제이복합물류",
@@ -4230,7 +4230,7 @@
     "redirectTo": null,
     "createdAt": "2026-12-24T00:00:00.000Z",
     "updatedAt": "2026-12-24T00:00:00.000Z",
-    "publishedAt": "2026-12-24T00:00:00.000Z"
+    "publishedAt": null
   },
   {
     "id": "initial-081",
