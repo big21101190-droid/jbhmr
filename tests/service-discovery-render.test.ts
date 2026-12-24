@@ -36,7 +36,7 @@ function serviceSchema(html: string) {
 }
 
 describe('service and landing search output', () => {
-  it('keeps the service canonical and hides Daegu-only regional pages in server HTML', async () => {
+  it('keeps the service canonical and does not list regional pages on the generic service page', async () => {
     const landing = initial[0] as Landing;
     const service = services.find((item) => item.id === landing.serviceId)!;
     const params = Promise.resolve({ slug: service.slug });
@@ -44,11 +44,9 @@ describe('service and landing search output', () => {
       canonical: `/services/${service.slug}`,
     });
     const html = renderToStaticMarkup(await ServicePage({ params }));
-    // Every published landing page today lives in Daegu. Surfacing it on
-    // this region-agnostic service page would read as "this service only
-    // covers Daegu" to a Seoul/Gyeonggi/Incheon visitor, so it's hidden
-    // until other regions get their own detail pages.
     expect(html).not.toContain(`href="/delivery/${landing.slug}"`);
+    expect(html).not.toContain(`지역별 ${service.name} 상세 안내`);
+    expect(html).toContain('차종별 적재 안내');
     expect(html).toContain(service.summary);
     expect(serviceSchema(html).image).toBe(
       'https://images.example.com/service.png',

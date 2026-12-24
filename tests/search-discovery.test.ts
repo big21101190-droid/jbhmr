@@ -7,7 +7,6 @@ import initial from '@/data/initial-landings.json';
 import type { Landing, Service } from '@/lib/domain';
 import { getServiceRoutes } from '@/lib/service-routes';
 import { routeOptions, serviceLandings } from '@/lib/search-discovery';
-import { ServiceAreaGuides } from '@/components/service-area-guides';
 import Home from '@/app/page';
 
 const route = getServiceRoutes(
@@ -79,11 +78,6 @@ describe('existing search page discovery', () => {
       ...base,
       id: `test-${i}`,
       slug: `test-${i}`,
-      // Not a Daegu region: ServiceAreaGuides hides Daegu landings (they're
-      // the only region with real content today, which would otherwise make
-      // every service page read as "Daegu only" regardless of this test's
-      // underlying region).
-      regionId: 'seoul-gangnam',
       status: 'PUBLISHED' as const,
       indexPolicy: 'INDEX' as const,
     }));
@@ -96,17 +90,6 @@ describe('existing search page discovery', () => {
     expect(
       serviceLandings(base.serviceId, [...records, ...excluded]),
     ).toHaveLength(15);
-    const html = renderToStaticMarkup(
-      createElement(ServiceAreaGuides, {
-        serviceId: base.serviceId,
-        serviceName: '운송',
-        landings: [...records, ...excluded],
-      }),
-    );
-    for (const record of records)
-      expect(html).toContain(`href="/delivery/${record.slug}"`);
-    for (const record of excluded)
-      expect(html).not.toContain(`href="/delivery/${record.slug}"`);
   });
 
   it('makes Seoul and its existing districts discoverable from the home page', () => {
