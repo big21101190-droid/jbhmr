@@ -26,7 +26,7 @@ const decisions: Record<string, { situation: string; check: string }> = {
   },
   ktx: {
     situation:
-      '도시 간 소형 물품을 이용 가능한 KTX 특송 구간으로 연결하고 싶을 때',
+      '도시 간 소형 물품을 이용 가능한 KTX택배 구간으로 연결하고 싶을 때',
     check:
       '해당 구간 영업소의 운영 여부와 취급 품목, 열차편, 접수 마감을 먼저 확인합니다. 지역에 역이 있다는 이유만으로 접수를 확정하지 않습니다.',
   },
