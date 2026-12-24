@@ -44,17 +44,14 @@ export function ServiceAreaGuides({
             <h3 className="text-xl font-black">
               {getRegion(regionKey)?.name ?? regionKey}
             </h3>
-            <div className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-3 flex flex-wrap gap-2">
               {items.map((landing) => (
                 <a
                   key={landing.id}
                   href={`/delivery/${landing.slug}`}
-                  className="rounded-xl border border-[#dce5f0] p-5 hover:border-[#1b4dff]"
+                  className="rounded-full border border-[#dce5f0] px-4 py-2 text-sm font-bold text-[#1b4dff] hover:border-[#1b4dff]"
                 >
-                  <h4 className="font-bold text-[#1b4dff]">{landing.title}</h4>
-                  <p className="mt-2 text-sm leading-6 text-[#475467]">
-                    {landing.summary}
-                  </p>
+                  {landing.title}
                 </a>
               ))}
             </div>
