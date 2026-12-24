@@ -36,7 +36,7 @@ function serviceSchema(html: string) {
 }
 
 describe('service and landing search output', () => {
-  it('keeps the service canonical and exposes its regional pages grouped by region in server HTML', async () => {
+  it('keeps the service canonical and does not list regional pages on the generic service page', async () => {
     const landing = initial[0] as Landing;
     const service = services.find((item) => item.id === landing.serviceId)!;
     const params = Promise.resolve({ slug: service.slug });
@@ -44,8 +44,8 @@ describe('service and landing search output', () => {
       canonical: `/services/${service.slug}`,
     });
     const html = renderToStaticMarkup(await ServicePage({ params }));
-    expect(html).toContain(`href="/delivery/${landing.slug}"`);
-    expect(html).toContain('>대구광역시</h3>');
+    expect(html).not.toContain(`href="/delivery/${landing.slug}"`);
+    expect(html).not.toContain('상세 안내');
     expect(html).toContain(service.summary);
     expect(serviceSchema(html).image).toBe(
       'https://images.example.com/service.png',

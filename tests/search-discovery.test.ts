@@ -7,7 +7,6 @@ import initial from '@/data/initial-landings.json';
 import type { Landing, Service } from '@/lib/domain';
 import { getServiceRoutes } from '@/lib/service-routes';
 import { routeOptions, serviceLandings } from '@/lib/search-discovery';
-import { ServiceAreaGuides } from '@/components/service-area-guides';
 import Home from '@/app/page';
 
 const route = getServiceRoutes(
@@ -91,17 +90,6 @@ describe('existing search page discovery', () => {
     expect(
       serviceLandings(base.serviceId, [...records, ...excluded]),
     ).toHaveLength(15);
-    const html = renderToStaticMarkup(
-      createElement(ServiceAreaGuides, {
-        serviceId: base.serviceId,
-        serviceName: '운송',
-        landings: [...records, ...excluded],
-      }),
-    );
-    for (const record of records)
-      expect(html).toContain(`href="/delivery/${record.slug}"`);
-    for (const record of excluded)
-      expect(html).not.toContain(`href="/delivery/${record.slug}"`);
   });
 
   it('makes Seoul and its existing districts discoverable from the home page', () => {
