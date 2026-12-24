@@ -72,6 +72,13 @@ export type ServiceRouteIntent = {
   sortOrder?: number;
 };
 
+export type ServiceVehicle = {
+  name: string;
+  payload: string;
+  size: string;
+  suitable: string;
+};
+
 export type Service = {
   id: string;
   name: string;
@@ -93,6 +100,9 @@ export type Service = {
   process: ServiceStep[];
   pricing: ServicePricing | null;
   trustNotes: string[];
+  vehicles?: ServiceVehicle[];
+  advantages?: string[];
+  details?: string[];
   routeIntents?: ServiceRouteIntent[];
   provenance: ServiceProvenance[];
   faqs: FaqItem[];

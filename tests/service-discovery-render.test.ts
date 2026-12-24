@@ -45,7 +45,8 @@ describe('service and landing search output', () => {
     });
     const html = renderToStaticMarkup(await ServicePage({ params }));
     expect(html).not.toContain(`href="/delivery/${landing.slug}"`);
-    expect(html).not.toContain('상세 안내');
+    expect(html).not.toContain(`지역별 ${service.name} 상세 안내`);
+    expect(html).toContain('차종별 적재 안내');
     expect(html).toContain(service.summary);
     expect(serviceSchema(html).image).toBe(
       'https://images.example.com/service.png',

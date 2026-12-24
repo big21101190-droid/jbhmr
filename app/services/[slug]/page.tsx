@@ -14,7 +14,7 @@ import { PageHero } from '@/components/page-hero';
 import { PhoneFab } from '@/components/phone-fab';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
-import { services as seedServices } from '@/data/services';
+import { services as seedServices, vehicleNote } from '@/data/services';
 import { getServiceRecord } from '@/lib/catalog-store';
 import { SITE_URL, company, telHref } from '@/lib/company';
 import { getServiceRoutes } from '@/lib/service-routes';
@@ -291,6 +291,87 @@ export default async function ServicePage({
                 ))}
               </ul>
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {service.details?.length || service.advantages?.length ? (
+        <section className="bg-white px-5 py-14 sm:py-20">
+          <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[1.2fr_.8fr]">
+            {service.details?.length ? (
+              <div>
+                <p className="text-xs font-black tracking-[.16em] text-[#1b4dff]">
+                  SERVICE DETAIL
+                </p>
+                <h2 className="mt-3 text-3xl font-black tracking-[-.04em]">
+                  {service.name} 상세 안내
+                </h2>
+                <div className="mt-6 space-y-4 leading-8 text-[#475467]">
+                  {service.details.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {service.advantages?.length ? (
+              <div className="rounded-2xl border border-[#dce5f0] bg-[#f9fbfd] p-6 sm:p-7">
+                <h2 className="text-xl font-black">이런 점이 좋습니다</h2>
+                <ul className="mt-5 space-y-4">
+                  {service.advantages.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm leading-6 text-[#475467]"
+                    >
+                      <CheckCircle2
+                        size={17}
+                        className="mt-1 shrink-0 text-[#1b4dff]"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {service.vehicles?.length ? (
+        <section className="px-5 py-14 sm:py-20">
+          <div className="mx-auto max-w-[1100px]">
+            <p className="text-xs font-black tracking-[.16em] text-[#1b4dff]">
+              VEHICLE GUIDE
+            </p>
+            <h2 className="mt-3 text-3xl font-black tracking-[-.04em]">
+              차종별 적재 안내
+            </h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {service.vehicles.map((vehicle) => (
+                <article
+                  key={vehicle.name}
+                  className="rounded-2xl border border-[#dce5f0] bg-white p-6"
+                >
+                  <h3 className="text-xl font-black">{vehicle.name}</h3>
+                  <dl className="mt-5 space-y-3 text-sm leading-6">
+                    <div>
+                      <dt className="font-black text-[#1b4dff]">적재중량</dt>
+                      <dd className="text-[#475467]">{vehicle.payload}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-black text-[#1b4dff]">적재함 크기</dt>
+                      <dd className="text-[#475467]">{vehicle.size}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-black text-[#1b4dff]">적합한 화물</dt>
+                      <dd className="text-[#475467]">{vehicle.suitable}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+            <p className="mt-5 text-sm leading-6 text-[#667085]">
+              {vehicleNote}
+            </p>
           </div>
         </section>
       ) : null}
