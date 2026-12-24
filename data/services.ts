@@ -49,7 +49,7 @@ export const services: Service[] = [
     vehicles: [
       {
         name: '오토바이',
-        payload: '약 20~30kg 이내',
+        payload: '15kg 이하',
         size: '소형 박스 1~2개 이내',
         suitable: '서류, 샘플, 작은 부품',
       },
