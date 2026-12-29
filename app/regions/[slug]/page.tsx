@@ -27,6 +27,29 @@ import { regionalShippingNotes } from '@/lib/regional-shipping-notes';
 
 export const dynamic = 'force-dynamic';
 
+// Region-specific banners (one unique image per page).
+const REGION_BANNER_FILES: Record<string, string> = {
+  daegu: '대구-퀵서비스',
+  'daegu-buk': '대구-북구-퀵서비스',
+  'daegu-dalseo': '대구-달서구-퀵서비스',
+  'daegu-dalseong': '대구-달성군-퀵서비스',
+  'daegu-dasa': '대구-다사-퀵서비스',
+  'daegu-jung': '대구-중구-퀵서비스',
+  'daegu-dong': '대구-동구-퀵서비스',
+  'daegu-nam': '대구-남구-퀵서비스',
+  'daegu-seo': '대구-서구-퀵서비스',
+  'daegu-suseong': '대구-수성구-퀵서비스',
+};
+
+function heroBanner(regionId: string, regionName: string) {
+  const file = REGION_BANNER_FILES[regionId];
+  if (!file) return undefined;
+  return {
+    src: encodeURI(`/region-banners/${file}.jpg`),
+    alt: `${regionName} 퀵서비스 배송 안내 배너`,
+  };
+}
+
 export function generateStaticParams() {
   return seedRegions.map(({ slug }) => ({ slug }));
 }
@@ -39,6 +62,7 @@ export async function generateMetadata({
   const region = await getRegionRecord((await params).slug);
   if (!region || region.archived || !region.active) notFound();
   const content = getRegionSeoContent(region);
+  const banner = heroBanner(region.id, region.name);
   return {
     title: content.seoTitle,
     description: content.metaDescription,
@@ -47,6 +71,12 @@ export async function generateMetadata({
       title: `${content.seoTitle} | 제이복합물류`,
       description: content.metaDescription,
       url: `/regions/${region.slug}`,
+      images: [
+        {
+          url: banner?.src ?? '/og.png',
+          alt: banner?.alt ?? '제이복합물류',
+        },
+      ],
     },
   };
 }
@@ -123,6 +153,7 @@ export default async function RegionPage({
         eyebrow="REGION SERVICE"
         title={content.h1}
         description={content.localSummary}
+        image={heroBanner(region.id, region.name)}
         action={
           <a
             href={telHref(phone)}

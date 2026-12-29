@@ -157,7 +157,7 @@ const overrides: Record<string, RegionOverride> = {
   },
   'daegu-dong': {
     seoTitle: '대구 동구 퀵서비스·용달화물·도시 간 운송 안내',
-    h1: '대구 동구 퀵서비스·차량 화물 운송 상담',
+    h1: '대구 동구 퀵서비스·승용·다마스·1톤 화물 상담',
     metaDescription:
       '대구 동구 출발·도착 소형 긴급 물품, 다마스·1톤 화물, 도시 간 연계 운송을 상담합니다. 일반 택배 접수처가 아닌 퀵·차량 운송 안내 서비스이며 053-955-2005에서 조건을 확인합니다.',
     localSummary:
@@ -169,7 +169,7 @@ const overrides: Record<string, RegionOverride> = {
   },
   'daegu-dalseong': {
     seoTitle: '대구 달성군 퀵서비스·다마스·1톤 용달화물 안내',
-    h1: '대구 달성군 퀵서비스·차량 화물 운송 상담',
+    h1: '대구 달성군 퀵서비스·승용·다마스·1톤 화물 상담',
     metaDescription:
       '대구 달성군과 인접 권역의 소형 긴급 물품, 다마스·1톤 용달화물을 상담합니다. 일반 택배 접수처가 아닌 퀵·차량 운송 안내 서비스이며 053-955-2005에서 접수 조건을 확인합니다.',
     localSummary:
@@ -207,7 +207,7 @@ const focusProfiles: Record<string, FocusProfile> = {
   },
   daegu: {
     seoFocus: '대구 퀵서비스·용달화물 운송 상담',
-    heading: '대구 소형 물품·차량 화물 운송 상담',
+    heading: '대구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext:
       '서문시장과 섬유패션산업이 있는 대구에서 출발하거나 도착하는 소형 물품과 차량 화물의',
     localNote:
@@ -396,42 +396,42 @@ const focusProfiles: Record<string, FocusProfile> = {
   },
   'daegu-buk': {
     seoFocus: '대구 북구 퀵서비스·용달화물 운송',
-    heading: '대구 북구 소형 물품·차량 화물 상담',
+    heading: '대구 북구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext: '대구 북구의 긴급 소형 물품과 차량 화물에 필요한',
     localNote:
       '대구 북구 안팎 이동은 물품 크기와 희망 시간을 기준으로 퀵 또는 차량 운송을 상담합니다.',
   },
   'daegu-dalseo': {
     seoFocus: '대구 달서구 퀵서비스·다마스·1톤 화물',
-    heading: '대구 달서구 퀵서비스·차량 화물 상담',
+    heading: '대구 달서구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext: '대구 달서구 출발·도착 물품의 적재 조건에 맞는',
     localNote:
       '대구 달서구 차량 화물은 수량, 크기·무게와 상하차 환경을 확인합니다.',
   },
   'daegu-dasa': {
     seoFocus: '대구 다사 퀵서비스·용달화물 운송',
-    heading: '대구 다사 소형 물품·차량 화물 상담',
+    heading: '대구 다사 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext: '대구 다사와 인접 권역의 소형 물품·차량 화물에 적합한',
     localNote:
       '대구 다사 이동은 출발·도착 주소와 희망 시간에 따라 운송 방식을 안내합니다.',
   },
   'daegu-jung': {
     seoFocus: '대구 중구 퀵서비스·용달화물 운송',
-    heading: '대구 중구 긴급 물품·차량 화물 상담',
+    heading: '대구 중구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext: '대구 중구의 소형 긴급 물품과 부피 화물에 필요한',
     localNote:
       '대구 중구 운송은 건물 출입 위치, 주차와 상하차 조건을 함께 확인합니다.',
   },
   'daegu-nam': {
     seoFocus: '대구 남구 퀵서비스·다마스·1톤 화물',
-    heading: '대구 남구 퀵서비스·차량 화물 상담',
+    heading: '대구 남구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext: '대구 남구 출발·도착 화물의 크기와 일정에 맞는',
     localNote:
       '대구 남구의 소형 물품과 차량 화물은 적재 조건을 구분해 상담합니다.',
   },
   'daegu-seo': {
     seoFocus: '대구 서구 퀵서비스·용달화물 운송',
-    heading: '대구 서구 소형 물품·차량 화물 상담',
+    heading: '대구 서구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext: '대구 서구의 빠른 소형 물품 이동과 차량 화물에 맞는',
     localNote:
       '대구 서구 출발·도착 운송은 물품 수량과 상하차 환경을 기준으로 검토합니다.',
@@ -445,7 +445,7 @@ const focusProfiles: Record<string, FocusProfile> = {
   },
   'daegu-suseong': {
     seoFocus: '대구 수성구 퀵서비스·용달화물 운송',
-    heading: '대구 수성구 소형 물품·차량 화물 상담',
+    heading: '대구 수성구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext: '대구 수성구 출발·도착 물품의 긴급도와 적재 조건에 따른',
     localNote:
       '대구 수성구에서 다른 도시로 보내는 화물은 품목과 희망 시간을 확인합니다.',
@@ -534,20 +534,40 @@ export function isCoreServiceRegion(region: Region): boolean {
   );
 }
 
+// Regions whose copy also names the 승용/다마스 vehicle options. Rolled out
+// a few regions at a time to avoid changing many pages at once.
+const VEHICLE_COPY_REGION_IDS = new Set([
+  'daegu',
+  'daegu-dong',
+  'daegu-dalseong',
+  'daegu-buk',
+  'daegu-dalseo',
+  'daegu-dasa',
+  'daegu-jung',
+  'daegu-nam',
+  'daegu-seo',
+  'daegu-suseong',
+]);
+
 function focusedContent(region: Region, profile: FocusProfile): RegionOverride {
   const core = isCoreServiceRegion(region);
+  const vehicles = VEHICLE_COPY_REGION_IDS.has(region.id);
   return {
     seoTitle: profile.seoFocus,
     h1: profile.heading,
     metaDescription: core
-      ? `${region.name} 출발·도착 퀵서비스, 다마스, 1톤 용달화물을 상담합니다. 일반 택배 접수처가 아닌 긴급·차량·도시 간 운송 안내 서비스이며, 물품과 일정 확인 후 상담 전화로 안내합니다.`
+      ? `${region.name} 출발·도착 ${vehicles ? '오토바이 퀵서비스, 승용 퀵, 다마스, 1톤 용달화물' : '퀵서비스, 다마스, 1톤 용달화물'}을 상담합니다. 일반 택배 접수처가 아닌 긴급·차량·도시 간 운송 안내 서비스이며, 물품과 일정 확인 후 상담 전화로 안내합니다.`
       : `${region.name} 출발·도착 1톤 용달화물(전국 화물운송)을 상담합니다. 일반 택배 접수처가 아닌 차량 운송 안내 서비스이며, 화물 정보와 일정 확인 후 상담 전화로 안내합니다.`,
     localSummary: core
-      ? `${profile.localContext} 퀵서비스, 다마스 또는 1톤 차량 중 적합한 방식을 상담합니다.`
+      ? vehicles
+        ? `${profile.localContext} 오토바이 퀵서비스, 승용 퀵, 다마스, 1톤 차량 중 물품 크기와 일정에 맞는 방식을 상담합니다.`
+        : `${profile.localContext} 퀵서비스, 다마스 또는 1톤 차량 중 적합한 방식을 상담합니다.`
       : `${profile.localContext} 1톤 용달화물(차량 운송)을 상담합니다.`,
     localNotes: core
       ? [
-          profile.localNote,
+          vehicles
+            ? `${profile.localNote} 서류·소형 박스는 오토바이, 조금 큰 물품은 승용, 박스 여러 개는 다마스, 부피 큰 화물은 1톤 차량으로 상담합니다.`
+            : profile.localNote,
           '도시 간 연계는 출발·도착 주소, 품목, 희망 시간과 이용 가능한 노선을 확인한 뒤 안내합니다.',
         ]
       : [
