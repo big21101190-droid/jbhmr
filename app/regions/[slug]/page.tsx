@@ -29,22 +29,23 @@ export const dynamic = 'force-dynamic';
 
 // Region-specific banners (one unique image per page; 중구 is pending a
 // corrected image, so it is not listed).
-const REGION_BANNER_IDS = new Set([
-  'daegu',
-  'daegu-buk',
-  'daegu-dalseo',
-  'daegu-dalseong',
-  'daegu-dasa',
-  'daegu-dong',
-  'daegu-nam',
-  'daegu-seo',
-  'daegu-suseong',
-]);
+const REGION_BANNER_FILES: Record<string, string> = {
+  daegu: '대구-퀵서비스',
+  'daegu-buk': '대구-북구-퀵서비스',
+  'daegu-dalseo': '대구-달서구-퀵서비스',
+  'daegu-dalseong': '대구-달성군-퀵서비스',
+  'daegu-dasa': '대구-다사-퀵서비스',
+  'daegu-dong': '대구-동구-퀵서비스',
+  'daegu-nam': '대구-남구-퀵서비스',
+  'daegu-seo': '대구-서구-퀵서비스',
+  'daegu-suseong': '대구-수성구-퀵서비스',
+};
 
 function heroBanner(regionId: string, regionName: string) {
-  if (!REGION_BANNER_IDS.has(regionId)) return undefined;
+  const file = REGION_BANNER_FILES[regionId];
+  if (!file) return undefined;
   return {
-    src: `/region-banners/${regionId}.jpg`,
+    src: encodeURI(`/region-banners/${file}.jpg`),
     alt: `${regionName} 퀵서비스 배송 안내 배너`,
   };
 }
