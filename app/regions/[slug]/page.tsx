@@ -27,14 +27,14 @@ import { regionalShippingNotes } from '@/lib/regional-shipping-notes';
 
 export const dynamic = 'force-dynamic';
 
-// Region-specific banners (one unique image per page; 중구 is pending a
-// corrected image, so it is not listed).
+// Region-specific banners (one unique image per page).
 const REGION_BANNER_FILES: Record<string, string> = {
   daegu: '대구-퀵서비스',
   'daegu-buk': '대구-북구-퀵서비스',
   'daegu-dalseo': '대구-달서구-퀵서비스',
   'daegu-dalseong': '대구-달성군-퀵서비스',
   'daegu-dasa': '대구-다사-퀵서비스',
+  'daegu-jung': '대구-중구-퀵서비스',
   'daegu-dong': '대구-동구-퀵서비스',
   'daegu-nam': '대구-남구-퀵서비스',
   'daegu-seo': '대구-서구-퀵서비스',
