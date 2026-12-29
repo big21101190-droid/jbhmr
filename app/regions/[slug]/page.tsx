@@ -27,6 +27,32 @@ import { regionalShippingNotes } from '@/lib/regional-shipping-notes';
 
 export const dynamic = 'force-dynamic';
 
+const DAEGU_BANNER_IDS = new Set([
+  'daegu-buk',
+  'daegu-dalseo',
+  'daegu-dalseong',
+  'daegu-dasa',
+  'daegu-dong',
+  'daegu-jung',
+  'daegu-nam',
+  'daegu-seo',
+  'daegu-seongseo',
+  'daegu-suseong',
+]);
+
+function heroBanner(regionId: string, regionName: string) {
+  if (DAEGU_BANNER_IDS.has(regionId)) {
+    return {
+      src: `/delivery/${regionId}.jpg`,
+      alt: `${regionName} 퀵서비스 배송 안내 배너`,
+    };
+  }
+  if (regionId === 'daegu') {
+    return { src: '/service-quick.jpg', alt: '대구 퀵서비스 배송 안내 배너' };
+  }
+  return undefined;
+}
+
 export function generateStaticParams() {
   return seedRegions.map(({ slug }) => ({ slug }));
 }
@@ -39,6 +65,7 @@ export async function generateMetadata({
   const region = await getRegionRecord((await params).slug);
   if (!region || region.archived || !region.active) notFound();
   const content = getRegionSeoContent(region);
+  const banner = heroBanner(region.id, region.name);
   return {
     title: content.seoTitle,
     description: content.metaDescription,
@@ -47,6 +74,12 @@ export async function generateMetadata({
       title: `${content.seoTitle} | 제이복합물류`,
       description: content.metaDescription,
       url: `/regions/${region.slug}`,
+      images: [
+        {
+          url: banner?.src ?? '/og.png',
+          alt: banner?.alt ?? '제이복합물류',
+        },
+      ],
     },
   };
 }
@@ -123,6 +156,7 @@ export default async function RegionPage({
         eyebrow="REGION SERVICE"
         title={content.h1}
         description={content.localSummary}
+        image={heroBanner(region.id, region.name)}
         action={
           <a
             href={telHref(phone)}
