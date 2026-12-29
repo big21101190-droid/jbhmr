@@ -27,6 +27,28 @@ import { regionalShippingNotes } from '@/lib/regional-shipping-notes';
 
 export const dynamic = 'force-dynamic';
 
+// Region-specific banners (one unique image per page; 중구 is pending a
+// corrected image, so it is not listed).
+const REGION_BANNER_IDS = new Set([
+  'daegu',
+  'daegu-buk',
+  'daegu-dalseo',
+  'daegu-dalseong',
+  'daegu-dasa',
+  'daegu-dong',
+  'daegu-nam',
+  'daegu-seo',
+  'daegu-suseong',
+]);
+
+function heroBanner(regionId: string, regionName: string) {
+  if (!REGION_BANNER_IDS.has(regionId)) return undefined;
+  return {
+    src: `/region-banners/${regionId}.jpg`,
+    alt: `${regionName} 퀵서비스 배송 안내 배너`,
+  };
+}
+
 export function generateStaticParams() {
   return seedRegions.map(({ slug }) => ({ slug }));
 }
@@ -39,6 +61,7 @@ export async function generateMetadata({
   const region = await getRegionRecord((await params).slug);
   if (!region || region.archived || !region.active) notFound();
   const content = getRegionSeoContent(region);
+  const banner = heroBanner(region.id, region.name);
   return {
     title: content.seoTitle,
     description: content.metaDescription,
@@ -49,8 +72,8 @@ export async function generateMetadata({
       url: `/regions/${region.slug}`,
       images: [
         {
-          url: '/og.png',
-          alt: '제이복합물류',
+          url: banner?.src ?? '/og.png',
+          alt: banner?.alt ?? '제이복합물류',
         },
       ],
     },
@@ -129,6 +152,7 @@ export default async function RegionPage({
         eyebrow="REGION SERVICE"
         title={content.h1}
         description={content.localSummary}
+        image={heroBanner(region.id, region.name)}
         action={
           <a
             href={telHref(phone)}

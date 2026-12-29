@@ -33,7 +33,7 @@ export function PageHero({
           <img
             src={image.src}
             alt={image.alt}
-            className="aspect-[16/9] w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/15"
+            className="aspect-square w-full max-w-[460px] rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:justify-self-end"
           />
         ) : null}
       </div>
