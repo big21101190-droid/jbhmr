@@ -207,7 +207,7 @@ const focusProfiles: Record<string, FocusProfile> = {
   },
   daegu: {
     seoFocus: '대구 퀵서비스·용달화물 운송 상담',
-    heading: '대구 소형 물품·차량 화물 운송 상담',
+    heading: '대구 퀵서비스·승용·다마스·1톤 화물 상담',
     localContext:
       '서문시장과 섬유패션산업이 있는 대구에서 출발하거나 도착하는 소형 물품과 차량 화물의',
     localNote:
@@ -537,6 +537,7 @@ export function isCoreServiceRegion(region: Region): boolean {
 // Regions whose copy also names the 승용/다마스 vehicle options. Rolled out
 // a few regions at a time to avoid changing many pages at once.
 const VEHICLE_COPY_REGION_IDS = new Set([
+  'daegu',
   'daegu-dong',
   'daegu-dalseong',
   'daegu-buk',
