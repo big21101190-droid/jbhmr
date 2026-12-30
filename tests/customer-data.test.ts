@@ -22,7 +22,7 @@ describe('customer-provided operating data', () => {
       daeguPhone: '053-955-2005',
       smsPhone: '010-3144-2224',
       email: 'iaanis@naver.com',
-      businessHours: '08:00–19:00',
+      businessHours: '08:00–20:00',
     });
     expect(phoneForRegion(true)).toBe('053-955-2005');
     expect(phoneForRegion(false)).toBe('1661-0122');

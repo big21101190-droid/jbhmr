@@ -11,7 +11,7 @@ export const company: CompanySettings = {
   address: '대구광역시 동구 신암동 258-11, 1층',
   representative: '장대준',
   businessRegistrationNumber: '508-18-63601',
-  businessHours: '08:00–19:00',
+  businessHours: '08:00–20:00',
   kakaoUrl: null,
   legacySiteUrl: 'https://16612237.biz/',
   plannedDomain: '16610122.com',
