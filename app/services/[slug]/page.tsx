@@ -9,6 +9,10 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { ContactCta } from '@/components/contact-cta';
+import {
+  ExpressBusGuide,
+  expressBusGuideMeta,
+} from '@/components/express-bus-guide';
 import { JsonLd } from '@/components/json-ld';
 import { PageHero } from '@/components/page-hero';
 import { PhoneFab } from '@/components/phone-fab';
@@ -33,15 +37,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const service = await getServiceRecord((await params).slug);
   if (!service || service.archived || !service.active) notFound();
+  const guide = service.id === 'express-bus' ? expressBusGuideMeta : null;
+  const title = guide?.title ?? service.name;
+  const description = guide?.description ?? service.description;
   return {
-    title: service.name,
-    description: service.description,
+    title,
+    description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.name} | 제이복합물류`,
-      description: service.description,
+      title: `${title} | 제이복합물류`,
+      description,
       url: `/services/${service.slug}`,
-      images: [{ url: service.image, alt: service.imageAlt }],
+      images: [
+        {
+          url: guide?.image.src ?? service.image,
+          alt: guide?.image.alt ?? service.imageAlt,
+        },
+      ],
     },
   };
 }
@@ -54,6 +66,7 @@ export default async function ServicePage({
   const service = await getServiceRecord((await params).slug);
   if (!service || service.archived || !service.active) notFound();
 
+  const guide = service.id === 'express-bus' ? expressBusGuideMeta : null;
   const serviceUrl = `${SITE_URL}/services/${service.slug}`;
   const schemas = [
     {
@@ -94,12 +107,15 @@ export default async function ServicePage({
         eyebrow={service.group}
         title={
           <>
-            {service.heroTitle}
+            {guide?.heroTitle ?? service.heroTitle}
             <br />
-            <span className="text-[#78a0ff]">{service.heroAccent}</span>
+            <span className="text-[#78a0ff]">
+              {guide?.heroAccent ?? service.heroAccent}
+            </span>
           </>
         }
-        description={service.summary}
+        description={guide?.heroDescription ?? service.summary}
+        image={guide?.image}
         action={
           <a
             href={telHref(company.nationalPhone)}
@@ -110,13 +126,19 @@ export default async function ServicePage({
         }
       />
 
+      {guide ? <ExpressBusGuide /> : null}
+
       <section className="bg-white px-5 py-14 sm:py-20">
-        <div className="mx-auto grid max-w-[1240px] gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-          <img
-            src={service.image}
-            alt={service.imageAlt}
-            className="aspect-[16/9] w-full rounded-[28px] object-cover shadow-[0_24px_50px_rgba(16,36,62,.14)]"
-          />
+        <div
+          className={`mx-auto grid max-w-[1240px] gap-8 lg:items-center ${guide ? '' : 'lg:grid-cols-[.9fr_1.1fr]'}`}
+        >
+          {guide ? null : (
+            <img
+              src={service.image}
+              alt={service.imageAlt}
+              className="aspect-[16/9] w-full rounded-[28px] object-cover shadow-[0_24px_50px_rgba(16,36,62,.14)]"
+            />
+          )}
           <div>
             <p className="text-xs font-black tracking-[.16em] text-[#1b4dff]">
               SERVICE AT A GLANCE
