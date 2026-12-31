@@ -13,6 +13,46 @@
   to = "/favicon.svg"
   status = 200
 
+[[redirects]]
+  from = "/service-bus.png"
+  to = "/service-bus.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/service-freight.png"
+  to = "/service-freight.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/service-golf.png"
+  to = "/service-golf.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/service-jeju.png"
+  to = "/service-jeju.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/service-damas.svg"
+  to = "/service-damas.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/service-jeju-sea.svg"
+  to = "/service-jeju-sea.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/service-quick.svg"
+  to = "/service-quick.jpg"
+  status = 200
+
+[[redirects]]
+  from = "/service-suitcase.svg"
+  to = "/service-suitcase.jpg"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
