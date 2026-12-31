@@ -9,6 +9,10 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { ContactCta } from '@/components/contact-cta';
+import {
+  ExpressBusGuide,
+  expressBusGuideMeta,
+} from '@/components/express-bus-guide';
 import { JsonLd } from '@/components/json-ld';
 import { PageHero } from '@/components/page-hero';
 import { PhoneFab } from '@/components/phone-fab';
@@ -33,13 +37,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const service = await getServiceRecord((await params).slug);
   if (!service || service.archived || !service.active) notFound();
+  const { title, description } =
+    service.id === 'express-bus'
+      ? expressBusGuideMeta
+      : { title: service.name, description: service.description };
   return {
-    title: service.name,
-    description: service.description,
+    title,
+    description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.name} | 제이복합물류`,
-      description: service.description,
+      title: `${title} | 제이복합물류`,
+      description,
       url: `/services/${service.slug}`,
       images: [{ url: service.image, alt: service.imageAlt }],
     },
@@ -142,6 +150,8 @@ export default async function ServicePage({
           </div>
         </div>
       </section>
+
+      {service.id === 'express-bus' ? <ExpressBusGuide /> : null}
 
       <section className="px-5 py-14 sm:py-20">
         <div className="mx-auto grid max-w-[1240px] gap-5 lg:grid-cols-3">
