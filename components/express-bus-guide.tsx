@@ -10,7 +10,7 @@ export const expressBusGuideMeta = {
     '터미널에서 직접 보내고 받는 방법, 비용이 정해지는 기준을 쉽게 정리했습니다. 터미널에 가기 어려우면 기사가 문앞에서 받아 문앞까지 전해 드립니다.',
   image: {
     src: encodeURI('/service-banners/고속버스택배-이용-가이드.jpg'),
-    alt: '고속버스택배 이용 가이드, 기사가 문앞에서 상자를 받는 모습',
+    alt: '고속버스택배 이용 가이드, 보내기와 터미널 접수, 받기 순서',
   },
 };
 
@@ -52,6 +52,24 @@ const sections: Array<{ heading: string; paragraphs: string[] }> = [
   },
 ];
 
+const steps = [
+  {
+    file: '고속버스택배-1-문앞-픽업',
+    alt: '기사가 사무실 입구에서 고속버스택배로 보낼 상자를 받는 모습',
+    text: '기사가 보내는 곳으로 가서 물건을 받습니다.',
+  },
+  {
+    file: '고속버스택배-2-터미널-접수',
+    alt: '기사가 고속버스터미널 접수대에 상자를 접수하는 모습',
+    text: '터미널에서 접수해 고속버스에 싣습니다.',
+  },
+  {
+    file: '고속버스택배-3-문앞-배송',
+    alt: '기사가 현관 앞에서 받는 분에게 상자를 건네는 모습',
+    text: '도착 터미널에서 찾아 받는 분께 전해 드립니다.',
+  },
+];
+
 const choices = [
   ['직접 접수, 직접 찾기', '터미널이 가깝고 비용을 아끼고 싶을 때'],
   ['픽업만 맡기기', '보내는 분이 자리를 비우기 어려울 때'],
@@ -77,6 +95,21 @@ export function ExpressBusGuide() {
           방법입니다. 처음 이용하시는 분이 자주 묻는 내용을 순서대로
           정리했습니다.
         </p>
+        <ol className="mt-8 grid gap-5 sm:grid-cols-3">
+          {steps.map((step) => (
+            <li key={step.file}>
+              <img
+                src={encodeURI(`/service-banners/${step.file}.jpg`)}
+                alt={step.alt}
+                width={900}
+                height={900}
+                loading="lazy"
+                className="aspect-square w-full rounded-2xl object-cover"
+              />
+              <p className="mt-3 leading-7 text-[#475467]">{step.text}</p>
+            </li>
+          ))}
+        </ol>
         <h3 className="mt-10 text-xl font-black">나에게 맞는 이용 방법</h3>
         <dl className="mt-4 divide-y divide-[#dce5f0] rounded-2xl border border-[#dce5f0]">
           {choices.map(([name, when]) => (
