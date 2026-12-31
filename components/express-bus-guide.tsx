@@ -9,9 +9,8 @@ export const expressBusGuideMeta = {
   heroDescription:
     '터미널에서 직접 보내고 받는 방법, 비용이 정해지는 기준을 쉽게 정리했습니다. 터미널에 가기 어려우면 기사가 문앞에서 받아 문앞까지 전해 드립니다.',
   image: {
-    src: '/service-bus.jpg',
-    alt: '제이복합물류 고속버스택배, 기사가 고속버스 짐칸에 상자를 싣는 모습',
-    wide: true,
+    src: encodeURI('/service-banners/고속버스택배-이용-가이드.jpg'),
+    alt: '고속버스택배 이용 가이드, 기사가 문앞에서 상자를 받는 모습',
   },
 };
 
