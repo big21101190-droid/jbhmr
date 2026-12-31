@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import {
   CheckCircle2,
   MapPin,
@@ -7,24 +7,24 @@ import {
   Phone,
   Route,
   ShieldCheck,
-} from "lucide-react";
-import { ContactCta } from "@/components/contact-cta";
+} from 'lucide-react';
+import { ContactCta } from '@/components/contact-cta';
 import {
   ExpressBusGuide,
   expressBusGuideMeta,
-} from "@/components/express-bus-guide";
-import { JsonLd } from "@/components/json-ld";
-import { PageHero } from "@/components/page-hero";
-import { PhoneFab } from "@/components/phone-fab";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { services as seedServices, vehicleNote } from "@/data/services";
-import { getServiceRecord } from "@/lib/catalog-store";
-import { SITE_URL, company, telHref } from "@/lib/company";
-import { getServiceRoutes } from "@/lib/service-routes";
-import { absoluteUrl } from "@/lib/seo";
+} from '@/components/express-bus-guide';
+import { JsonLd } from '@/components/json-ld';
+import { PageHero } from '@/components/page-hero';
+import { PhoneFab } from '@/components/phone-fab';
+import { SiteFooter } from '@/components/site-footer';
+import { SiteHeader } from '@/components/site-header';
+import { services as seedServices, vehicleNote } from '@/data/services';
+import { getServiceRecord } from '@/lib/catalog-store';
+import { SITE_URL, company, telHref } from '@/lib/company';
+import { getServiceRoutes } from '@/lib/service-routes';
+import { absoluteUrl } from '@/lib/seo';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export function generateStaticParams() {
   return seedServices.map(({ slug }) => ({ slug }));
@@ -37,7 +37,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const service = await getServiceRecord((await params).slug);
   if (!service || service.archived || !service.active) notFound();
-  const guide = service.id === "express-bus" ? expressBusGuideMeta : null;
+  const guide = service.id === 'express-bus' ? expressBusGuideMeta : null;
   const title = guide?.title ?? service.name;
   const description = guide?.description ?? service.description;
   return {
@@ -66,35 +66,35 @@ export default async function ServicePage({
   const service = await getServiceRecord((await params).slug);
   if (!service || service.archived || !service.active) notFound();
 
-  const guide = service.id === "express-bus" ? expressBusGuideMeta : null;
+  const guide = service.id === 'express-bus' ? expressBusGuideMeta : null;
   const serviceUrl = `${SITE_URL}/services/${service.slug}`;
   const schemas = [
     {
-      "@context": "https://schema.org",
-      "@type": "Service",
+      '@context': 'https://schema.org',
+      '@type': 'Service',
       name: service.name,
       description: service.description,
       url: serviceUrl,
       image: absoluteUrl(service.image),
       provider: {
-        "@type": "Organization",
+        '@type': 'Organization',
         name: company.name,
         url: SITE_URL,
         telephone: company.nationalPhone,
         email: company.email,
         taxID: company.businessRegistrationNumber,
-        areaServed: { "@type": "Country", name: "대한민국" },
+        areaServed: { '@type': 'Country', name: '대한민국' },
       },
       areaServed: service.areas,
       serviceType: service.name,
     },
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
       mainEntity: service.faqs.map((item) => ({
-        "@type": "Question",
+        '@type': 'Question',
         name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
       })),
     },
   ];
@@ -130,7 +130,7 @@ export default async function ServicePage({
 
       <section className="bg-white px-5 py-14 sm:py-20">
         <div
-          className={`mx-auto grid max-w-[1240px] gap-8 lg:items-center ${guide ? "" : "lg:grid-cols-[.9fr_1.1fr]"}`}
+          className={`mx-auto grid max-w-[1240px] gap-8 lg:items-center ${guide ? '' : 'lg:grid-cols-[.9fr_1.1fr]'}`}
         >
           {guide ? null : (
             <img
@@ -168,9 +168,9 @@ export default async function ServicePage({
       <section className="px-5 py-14 sm:py-20">
         <div className="mx-auto grid max-w-[1240px] gap-5 lg:grid-cols-3">
           {[
-            [PackageCheck, "취급 상담 품목", service.items],
-            [Route, "운송 수단", service.transport],
-            [MapPin, "서비스 지역", service.areas],
+            [PackageCheck, '취급 상담 품목', service.items],
+            [Route, '운송 수단', service.transport],
+            [MapPin, '서비스 지역', service.areas],
           ].map(([Icon, title, items]) => {
             const CardIcon = Icon as typeof PackageCheck;
             return (
@@ -247,7 +247,7 @@ export default async function ServicePage({
                 className="rounded-2xl border border-white/10 bg-white/[.06] p-6"
               >
                 <span className="text-xs font-black text-[#78a0ff]">
-                  STEP {String(index + 1).padStart(2, "0")}
+                  STEP {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-7 text-lg font-black">{step.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-white/60">
@@ -288,11 +288,11 @@ export default async function ServicePage({
                       </thead>
                       <tbody className="divide-y divide-[#dce5f0] bg-white">
                         {group.rows.map((row) => (
-                          <tr key={row.join("-")}>
+                          <tr key={row.join('-')}>
                             {row.map((cell, index) => (
                               <td
                                 key={`${cell}-${index}`}
-                                className={`px-5 py-4 ${index === 0 ? "font-black text-[#101828]" : "font-bold text-[#475467]"}`}
+                                className={`px-5 py-4 ${index === 0 ? 'font-black text-[#101828]' : 'font-bold text-[#475467]'}`}
                               >
                                 {cell}
                               </td>

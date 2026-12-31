@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 export function PageHero({
   eyebrow,
@@ -17,7 +17,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-[#10243e] px-5 py-14 text-white sm:py-20">
       <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:48px_48px]" />
       <div
-        className={`relative mx-auto grid max-w-[1240px] items-center gap-10 ${image?.wide ? "lg:grid-cols-[1fr_minmax(0,600px)]" : "lg:grid-cols-[1fr_minmax(0,460px)]"}`}
+        className={`relative mx-auto grid max-w-[1240px] items-center gap-10 ${image?.wide ? 'lg:grid-cols-[1fr_minmax(0,600px)]' : 'lg:grid-cols-[1fr_minmax(0,460px)]'}`}
       >
         <div>
           <p className="text-xs font-black tracking-[.16em] text-[#78a0ff]">
@@ -35,7 +35,7 @@ export function PageHero({
           <img
             src={image.src}
             alt={image.alt}
-            className={`${image.wide ? "aspect-[16/9] max-w-[600px]" : "aspect-square max-w-[460px]"} w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:justify-self-end`}
+            className={`${image.wide ? 'aspect-[16/9] max-w-[600px]' : 'aspect-square max-w-[460px]'} w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:justify-self-end`}
           />
         ) : null}
       </div>
