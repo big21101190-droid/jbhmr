@@ -47,6 +47,7 @@ function heroBanner(regionId: string, regionName: string) {
   return {
     src: encodeURI(`/region-banners/${file}.jpg`),
     alt: `${regionName} 퀵서비스 배송 안내 배너`,
+    square: true,
   };
 }
 

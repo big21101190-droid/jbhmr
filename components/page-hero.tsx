@@ -11,7 +11,7 @@ export function PageHero({
   title: ReactNode;
   description: string;
   action?: ReactNode;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; square?: boolean };
 }) {
   return (
     <section className="relative overflow-hidden bg-[#10243e] px-5 py-14 text-white sm:py-20">
@@ -33,7 +33,7 @@ export function PageHero({
           <img
             src={image.src}
             alt={image.alt}
-            className="aspect-square w-full max-w-[460px] rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:justify-self-end"
+            className={`w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:justify-self-end ${image.square ? 'aspect-square max-w-[460px]' : 'aspect-[16/9]'}`}
           />
         ) : null}
       </div>
