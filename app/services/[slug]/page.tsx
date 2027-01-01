@@ -14,6 +14,7 @@ import {
   expressBusGuideMeta,
 } from '@/components/express-bus-guide';
 import { JsonLd } from '@/components/json-ld';
+import { KtxGuide, ktxGuideMeta } from '@/components/ktx-guide';
 import { PageHero } from '@/components/page-hero';
 import { PhoneFab } from '@/components/phone-fab';
 import { SiteFooter } from '@/components/site-footer';
@@ -30,6 +31,12 @@ export function generateStaticParams() {
   return seedServices.map(({ slug }) => ({ slug }));
 }
 
+function guideMetaFor(serviceId: string) {
+  if (serviceId === 'express-bus') return expressBusGuideMeta;
+  if (serviceId === 'ktx') return ktxGuideMeta;
+  return null;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -37,7 +44,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const service = await getServiceRecord((await params).slug);
   if (!service || service.archived || !service.active) notFound();
-  const guide = service.id === 'express-bus' ? expressBusGuideMeta : null;
+  const guide = guideMetaFor(service.id);
   const title = guide?.title ?? service.name;
   const description = guide?.description ?? service.description;
   return {
@@ -50,8 +57,8 @@ export async function generateMetadata({
       url: `/services/${service.slug}`,
       images: [
         {
-          url: guide?.image.src ?? service.image,
-          alt: guide?.image.alt ?? service.imageAlt,
+          url: guide?.image?.src ?? service.image,
+          alt: guide?.image?.alt ?? service.imageAlt,
         },
       ],
     },
@@ -66,7 +73,9 @@ export default async function ServicePage({
   const service = await getServiceRecord((await params).slug);
   if (!service || service.archived || !service.active) notFound();
 
-  const guide = service.id === 'express-bus' ? expressBusGuideMeta : null;
+  const guide = guideMetaFor(service.id);
+  const busGuide = service.id === 'express-bus';
+  const ktxGuide = service.id === 'ktx';
   const serviceUrl = `${SITE_URL}/services/${service.slug}`;
   const schemas = [
     {
@@ -126,13 +135,14 @@ export default async function ServicePage({
         }
       />
 
-      {guide ? <ExpressBusGuide /> : null}
+      {busGuide ? <ExpressBusGuide /> : null}
+      {ktxGuide ? <KtxGuide /> : null}
 
       <section className="bg-white px-5 py-14 sm:py-20">
         <div
-          className={`mx-auto grid max-w-[1240px] gap-8 lg:items-center ${guide ? '' : 'lg:grid-cols-[.9fr_1.1fr]'}`}
+          className={`mx-auto grid max-w-[1240px] gap-8 lg:items-center ${busGuide ? '' : 'lg:grid-cols-[.9fr_1.1fr]'}`}
         >
-          {guide ? null : (
+          {busGuide ? null : (
             <img
               src={service.image}
               alt={service.imageAlt}
