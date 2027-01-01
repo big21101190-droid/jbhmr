@@ -400,6 +400,47 @@ export async function deleteRegion(id: string, usageCount: number) {
   await contentStore().delete(`regions/${id}.json`);
 }
 
+const seedServiceById = new Map(seedServices.map((item) => [item.id, item]));
+
+// 관리자 화면에서 저장된 서비스에는 나중에 코드에 추가된 상세 안내 항목이
+// 없을 수 있어, 비어 있는 항목만 기본 데이터로 채웁니다.
+function withSeedDetails(item: Service, seed: Service): Service {
+  return {
+    ...item,
+    vehicles: item.vehicles?.length ? item.vehicles : seed.vehicles,
+    advantages: item.advantages?.length ? item.advantages : seed.advantages,
+    details: item.details?.length ? item.details : seed.details,
+  };
+}
+
+// 옛 표현(KTX 특송)으로 저장된 문구를 KTX택배로 통일해서 보여 줍니다.
+const wordingFixes: Array<[string, string]> = [
+  ['KTX 열차 특송', 'KTX택배 연계'],
+  ['KTX 특송 영업소', 'KTX택배 접수처'],
+  ['특송 영업소', 'KTX택배 접수처'],
+  ['KTX 특송 열차', 'KTX택배 열차'],
+  ['KTX 특송', 'KTX택배'],
+];
+
+function fixWording<T>(value: T): T {
+  if (typeof value === 'string') {
+    return wordingFixes.reduce(
+      (text, [from, to]) => text.split(from).join(to),
+      value as string,
+    ) as T;
+  }
+  if (Array.isArray(value)) return value.map(fixWording) as T;
+  if (value && typeof value === 'object')
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [key, fixWording(entry)]),
+    ) as T;
+  return value;
+}
+
+function normalizeServiceWording(item: Service): Service {
+  return fixWording(item);
+}
+
 export async function listServices(
   options: { includeArchived?: boolean } = {},
 ) {
@@ -407,7 +448,13 @@ export async function listServices(
   const byId = new Map<string, Service>(
     seedServices.map((item) => [item.id, { ...item, archived: false }]),
   );
-  for (const item of overrides) byId.set(item.id, item);
+  for (const item of overrides) {
+    const seed = seedServiceById.get(item.id);
+    byId.set(
+      item.id,
+      normalizeServiceWording(seed ? withSeedDetails(item, seed) : item),
+    );
+  }
   return [...byId.values()]
     .filter((item) => options.includeArchived || !item.archived)
     .sort(
