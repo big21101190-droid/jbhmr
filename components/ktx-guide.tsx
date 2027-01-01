@@ -8,11 +8,13 @@ export const ktxGuideMeta = {
   heroAccent: '당일배송 이용 가이드',
   heroDescription:
     '오늘 보내서 오늘 받아야 할 때 알아 둘 내용을 쉽게 정리했습니다. 역에 가기 어려우면 기사가 문앞에서 받아 도착지까지 전해 드립니다.',
-  image: undefined as { src: string; alt: string } | undefined,
+  image: {
+    src: encodeURI('/service-banners/KTX택배-이용-가이드.jpg'),
+    alt: 'KTX택배 당일배송 이용 가이드, 제이복합물류 1661-0122',
+  },
 };
 
-// 순서 사진 파일을 public/service-banners 에 넣은 뒤 true 로 바꿉니다.
-const STEP_IMAGES_READY = false;
+const STEP_IMAGES_READY = true;
 
 const sections: Array<{ heading: string; paragraphs: string[] }> = [
   {
